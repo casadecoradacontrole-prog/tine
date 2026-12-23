@@ -55,7 +55,25 @@ input,select{height:48px;background:var(--bg)}.p{border-radius:99px;padding:12px
 .acts{justify-content:space-around;gap:8px;padding:30px 20px}.acts i{width:58px;height:58px}
 .sec{border-bottom-width:1px;padding:30px 20px}main h2{margin-top:36px}.sec h2{margin:0 0 12px}
 input[type=color]{padding:6px}
-</style></head><body><main id="app"></main><nav id="nav"></nav><dialog id="dlg"></dialog>
+/* v5 */
+.top .pill{background:#ffffff14;border-radius:99px;gap:0}.top .pill button{background:none;padding:2px 10px}.r>.link{background:none;padding:0}
+:root[data-theme=dark]{--bg:#0f0d0f;--c:#1c191d;--l:#2a262b}
+main{padding-top:14px}.card{border:1px solid var(--l)}.card.hero{border:0}
+.hide .val,.hide .card b,.hide .row b,.hide .acc b,.hide .big,.hide .card svg text{filter:blur(9px)}
+.top{position:relative;overflow:hidden;text-align:left;color:#fff;margin:-14px -20px 0;padding:22px 24px 26px;border-radius:0 0 34px 34px;background:linear-gradient(160deg,#35132a,#22101f 55%,#4a1533)}
+.top>*{position:relative}.top>svg{position:absolute;right:0;bottom:0;width:100%;height:75%;opacity:.8}
+.top .logo{font-size:36px;font-weight:800;letter-spacing:-2px}.logo i{font-style:normal;color:#ff5c96}
+.top button{color:#fff;background:#ffffff14;border-radius:99px;padding:9px;display:flex;align-items:center;gap:10px;font-size:13px}
+.top small{color:#e9cfdd;margin-top:30px}.top .big{font-size:44px;margin:2px 0 4px}.big em{font-style:normal;font-size:22px;font-weight:400;opacity:.7;margin-right:8px}
+.top .pill{display:inline-flex;margin-top:14px;padding:6px 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 0;scrollbar-width:none}.chips button{display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--c);border:0;border-radius:99px;padding:8px 14px 8px 8px;font-size:13px}.chips i,.dot{width:24px;height:24px;border-radius:50%}
+.acts{justify-content:space-between;padding:22px 0 0;margin:0;gap:4px}.acts button{min-width:0;flex:1;font-size:12px}.acts i{width:54px;height:54px;margin:0 auto 8px}.acts button:first-child i{background:linear-gradient(140deg,#ff8ab4,#f5307c);color:#2a0c1c}
+.item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--l);cursor:pointer}.item i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--c)}.item div{flex:1;min-width:0}.in{color:#5fd9b4}
+.link{border:0;background:none;color:#ff6fa3;font-size:14px}
+nav{border:1px solid var(--l)}nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:54px;font-size:11px}nav .on{background:none;color:#ff5c96}
+#splash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:linear-gradient(150deg,#ff2d7f,#f5006e 55%,#ff6b95);color:#fff;font-size:72px;font-weight:800;letter-spacing:-4px;animation:out .45s ease 1.3s forwards}
+#splash span{animation:pop .7s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{opacity:0;transform:scale(.8)}}@keyframes out{to{opacity:0;visibility:hidden}}
+</style></head><body><div id="splash"><span>tine.</span></div><main id="app"></main><nav id="nav"></nav><dialog id="dlg"></dialog>
 <script>
 const KEY='tine-v1',$=s=>document.querySelector(s);
 const blank=()=>({acc:[{id:'a1',n:'Conta principal',ini:0}],card:[],tx:[],tr:[],inv:[],goal:[],bud:{},theme:'',cats:['Moradia','Alimentação','Transporte','Saúde','Lazer','Educação','Compras','Assinaturas','Salário','Outros'],cdi:13.65,pct:100,aporte:500,meses:12});
@@ -129,14 +147,28 @@ const ic=d=>`<svg class="ic" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const ICO={home:'M3 11l9-7 9 7v9h-6v-6H9v6H3z',list:'M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4',card:'M3 6h18v12H3zM3 10h18M7 15h4',up:'M3 17l6-6 4 4 8-8M15 7h6v6',cal:'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4',more:'M4 7h16M4 12h16M4 17h16',out:'M12 19V5M6 11l6-6 6 6',in:'M12 5v14M6 13l6 6 6-6',swap:'M4 8h15l-4-4M20 16H5l4 4',save:'M12 4v11M7 10l5 5 5-5M5 20h14'};
 function used(c){let u=0;const seen={};for(let m=first(),end=add(M>today?M:today.slice(0,7),120);m<=end;m=add(m,1))occ(m).forEach(o=>{if(o.card!==c.id||o.date<=today||(o.rec==='month'&&seen[o.id]))return;seen[o.id]=1;u+=o.type==='in'?-o.v:o.v});return u}
 const accCard=a=>`<div class="acc" style="background:${esc(a.cor||'#f5006e')}" onclick="openForm('acc','${a.id}')"><small>${esc(a.n)}</small><b class="val">${R(bal(a.id,today))}</b></div>`;
+const EYE='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z';
+const CI={'Alimentação':'M5 8h11v6a5 5 0 01-5 5h-1a5 5 0 01-5-5zM16 9h2a3 3 0 010 6h-2M8 3v2M12 3v2','Compras':'M5 8h14l-1 12H6zM9 9V7a3 3 0 016 0v2','Moradia':ICO.home,'Transporte':'M5 16V9l2-4h10l2 4v7zM5 11h14M8 16v3M16 16v3'};
+function flow(d){
+ if(!d.in&&!d.out)return'<small>Seu fluxo aparece aqui após o primeiro lançamento.</small>';
+ const T=Math.max(d.in,d.out),rest=Math.abs(d.in-d.out),h=v=>v/T*90,a=h(d.out),b=h(rest),over=d.out>d.in;
+ const band=(y1,y2,v,c)=>v?`<path d="M88 ${y1}C170 ${y1} 170 ${y2} 232 ${y2}v${v}C170 ${y2+v} 170 ${y1+v} 88 ${y1+v}z" fill="${c}" opacity=".6"/><rect x="232" y="${y2}" width="6" height="${v}" rx="3" fill="${c}"/>`:'';
+ const t=(x,y,l,v,c)=>`<text x="${x}" y="${y}" style="fill:var(--m)">${l}</text><text x="${x}" y="${y+16}" style="fill:${c};font-weight:700">${R(v)}</text>`;
+ return`<svg viewBox="0 0 320 126"><rect x="82" y="14" width="6" height="${h(over?d.out:d.in)}" rx="3" fill="#5fd9b4"/>${band(14,6,a,'#ff6fa3')}${over?'':band(14+a,30+a,b,'#b79bff')}${t(0,52,'Entradas',d.in,'#5fd9b4')}${t(242,18,'Saídas',d.out,'#ff6fa3')}${t(242,96,over?'Faltou':'Sobra',rest,'#b79bff')}</svg>`}
 function home(){const d=month(M),go=n=>`onclick="tab=${n};render();scrollTo(0,0)"`,act=(i,t,f)=>`<button onclick="${f}"><i>${ic(ICO[i])}</i>${t}</button>`;
-return`<div class="top"><small>Saldo total</small><b class="big val">${R(total(today))}</b><small>Previsto no fim do mês: <span class="val">${R(total(day(M,31)))}</span></small><button onclick="S.hide=!S.hide;save();render()">${S.hide?'Mostrar valores':'Ocultar valores'}</button></div>
-<div class="strip">${S.acc.map(accCard).join('')}</div>
-<div class="acts">${act('out','Despesa',"openForm('tx')")}${act('in','Receita',"openForm('tx',null,{type:'in',cat:'Salário'})")}${act('swap','Transferir',"openForm('tr')")}${act('up','Investir',"openForm('inv')")}</div>
-<div class="sec" ${go(2)}><h2>Cartão de crédito</h2>${S.card.map(c=>`<small>${esc(c.n)} · fatura do mês</small><b class="big val">${R(sum(d.o.filter(o=>o.card===c.id),o=>o.type==='in'?-o.v:o.v))}</b><small>Limite disponível de <span class="val">${R(c.lim-used(c))}</span></small>`).join('')||'<small>Nenhum cartão cadastrado.</small>'}</div>
-<div class="sec" ${go(3)}><h2>Investimentos</h2><b class="big val">${R(invested(today))}</b><small>Toque para ver projeções</small></div>
-<h2>Resumo do mês</h2><div class="two"><div class="card"><small>Receitas</small><b class="val">${R(d.in)}</b></div><div class="card"><small>Despesas</small><b class="val">${R(d.out)}</b></div></div>
-<h2>Insights</h2><div class="val">${insights(d)}</div><h2>Fluxo do mês</h2><div class="card val">${sankey(d)}</div>`}
+const nome=new Date(M+'-15T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(' de ',' ').replace(/^./,c=>c.toUpperCase());
+const last=[...d.o.filter(o=>o.date<=today)].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+const wave=Array.from({length:14},(_,i)=>`<path d="M-10 ${150-i*2}C90 ${185-i*5} 190 ${60+i*7} 410 ${10+i*6}"/>`).join('');
+return`<div class="top"><svg viewBox="0 0 390 170" preserveAspectRatio="none" fill="none" stroke="#ff5c96" stroke-opacity=".45">${wave}</svg>
+<div class="r"><span class="logo">tine<i>.</i></span><button id="eye" aria-label="Ocultar valores" onclick="S.hide=!S.hide;save();render()">${ic(S.hide?EYE+'M3 3l18 18':EYE)}</button></div>
+<small>Saldo disponível</small><b class="big"><em>R$</em>${R(total(today)).replace(/R\$\s*/,'')}</b><span class="val">Previsto no fim do mês: ${R(total(day(M,31)))}</span><br>
+<div class="pill"><button aria-label="Mês anterior" onclick="M=add(M,-1);render()">‹</button><button>${nome}</button><button aria-label="Próximo mês" onclick="M=add(M,1);render()">›</button></div></div>
+<div class="chips">${S.acc.map(a=>`<button onclick="openForm('acc','${a.id}')"><i style="background:${esc(a.cor||'#f5006e')}"></i>${esc(a.n)} <span class="val">${R(bal(a.id,today))}</span></button>`).join('')}</div>
+<div class="acts">${act('out','Despesa',"openForm('tx')")}${act('in','Receita',"openForm('tx',null,{type:'in',cat:'Salário'})")}${act('swap','Transferir',"openForm('tr')")}<button ${go(2)}><i>${ic(ICO.card)}</i>Cartões</button><button ${go(3)}><i>${ic(ICO.up)}</i>Investir</button></div>
+<h2>Fluxo do mês</h2><div class="card">${flow(d)}</div>
+<div class="r"><h2>Últimos lançamentos</h2><button class="link" ${go(1)}>Ver todos</button></div>
+${last.map(o=>`<div class="item" onclick="openForm('tx','${o.id}')"><i>${ic(CI[o.cat]||ICO[o.type==='in'?'in':'out'])}</i><div>${esc(o.desc+o.lab)}<small>${esc(o.cat)} · ${br(o.date)}</small></div><span class="val ${o.type==='in'?'in':''}">${o.type==='in'?'+':'−'} ${R(o.v)}</span></div>`).join('')||'<small>Nenhum lançamento neste mês.</small>'}
+<h2>Insights</h2>${insights(d)}`}
 const views=[home,
 ()=>head('Movimentações',"openForm('tx')")+box([...month(M).o.map(o=>[o.date,txRow(o)]),...S.tr.filter(t=>t.d.startsWith(M)).map(t=>[t.d,row(`${by('acc',t.from)?.n} → ${by('acc',t.to)?.n}`,br(t.d)+' · Transferência',R(t.v),`openForm('tr','${t.id}')`)])].sort((a,b)=>b[0].localeCompare(a[0])).map(x=>x[1])),
 ()=>head('Contas',"openForm('acc')")+`<small>${S.acc.length} de 10 contas · toque para editar</small><div class="strip">${S.acc.map(accCard).join('')}</div>`
@@ -150,15 +182,15 @@ investView,
  +head('Previstos')+box(d.o.filter(o=>o.date>today).sort((a,b)=>a.date.localeCompare(b.date)).map(txRow))
  +head('Assinaturas',"openForm('tx',null,{sub:true,rec:'month'})")+`<small>Total mensal: ${R(sum(subs))}</small>`+box(subs.map(t=>row(t.desc,'Dia '+ +t.d.slice(8),R(t.v),`openForm('tx','${t.id}')`)))},
 ()=>{const ms=[-5,-4,-3,-2,-1,0].map(k=>add(M,k)),data=ms.map(month),max=Math.max(1,...data.flatMap(d=>[d.in,d.out])),g=group(data[5].e),prev=Object.fromEntries(group(data[4].e));
- return head('Metas e cofrinhos',"openForm('goal')")+box(S.goal.map(x=>row(x.n,`${R(x.v)} de ${R(x.alvo)}`,Math.round(x.v/x.alvo*100)+'%',`openForm('goal','${x.id}')`)+bar(x.v/x.alvo*100)))
+ return `<div class="two" style="margin-top:14px"><button onclick="tab=3;render();scrollTo(0,0)">Investimentos</button><button onclick="tab=4;render();scrollTo(0,0)">Planejamento</button></div>`+head('Metas e cofrinhos',"openForm('goal')")+box(S.goal.map(x=>row(x.n,`${R(x.v)} de ${R(x.alvo)}`,Math.round(x.v/x.alvo*100)+'%',`openForm('goal','${x.id}')`)+bar(x.v/x.alvo*100)))
  +head('Comparação entre meses')+box(data.map((d,i)=>`<div class="row"><small>${ms[i].slice(5)}/${ms[i].slice(0,4)} · +${R(d.in)} · −${R(d.out)}</small>${bar(d.in/max*100)}<div style="filter:grayscale(1)">${bar(d.out/max*100)}</div></div>`))
  +'<small>Rosa: receitas. Cinza: despesas.</small>'+head('Gastos por categoria')+box(g.map(([c,v])=>row(c,`Mês anterior: ${R(prev[c]||0)}`,R(v))+bar(v/data[5].out*100)))
  +head('Categorias',"openForm('cat')")+box(S.cats.map((c,i)=>`<div class="row r"><span>${esc(c)}</span><button onclick="S.cats.splice(${i},1);save();render()">Remover</button></div>`))+head('Ajustes e backup')+`<div class="card"><button onclick="theme()">Alternar tema</button> <button onclick="backup()">Exportar / importar</button></div>`}];
 
 function render(){
- document.documentElement.dataset.theme=S.theme;document.body.className=S.hide?'hide':'';
- $('#app').innerHTML=`<header><h1>tine.</h1><div class="r"><button aria-label="Mês anterior" onclick="M=add(M,-1);render()">‹</button><b>${M.slice(5)}/${M.slice(0,4)}</b><button aria-label="Próximo mês" onclick="M=add(M,1);render()">›</button></div></header>${lock?'<div class="card">Não consegui ler ou gravar os dados neste navegador. Nada será salvo.</div>':''}${views[tab]()}`;
- $('#nav').innerHTML=['Início','Extrato','Carteira','Investir','Planos','Mais'].map((n,i)=>`<button aria-label="${n}" class="${i===tab?'on':''}" onclick="tab=${i};render();scrollTo(0,0)">${ic(ICO[['home','list','card','up','cal','more'][i]])}</button>`).join('')}
+ document.documentElement.dataset.theme=S.theme||'dark';document.body.className=S.hide?'hide':'';
+ $('#app').innerHTML=`${tab?`<header><h1>tine.</h1><div class="r"><button aria-label="Mês anterior" onclick="M=add(M,-1);render()">‹</button><b>${M.slice(5)}/${M.slice(0,4)}</b><button aria-label="Próximo mês" onclick="M=add(M,1);render()">›</button></div></header>`:''}${lock?'<div class="card">Não consegui ler ou gravar os dados neste navegador. Nada será salvo.</div>':''}${views[tab]()}`;
+ $('#nav').innerHTML=[['Início','home',0],['Extrato','list',1],['Carteira','card',2],['Mais','more',5]].map(([n,i,t])=>`<button class="${t===tab||(t===5&&tab>2)?'on':''}" onclick="tab=${t};render();scrollTo(0,0)">${ic(ICO[i])}${n}</button>`).join('')}
 
 const accs=()=>S.acc.map(a=>[a.id,a.n]);
 const F={
@@ -193,7 +225,7 @@ function openForm(l,id,pre={}){
   S[l]=S[l].filter(x=>x.id!==id);save();d.close();render()};
  d.showModal()}
 
-function theme(){const dark=S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;S.theme=dark?'light':'dark';save();render()}
+function theme(){const dark=S.theme!=='light';S.theme=dark?'light':'dark';save();render()}
 function backup(){
  const d=$('#dlg');
  d.innerHTML=`<h2>Backup</h2><small>Copie o texto e guarde no app Notas ou Arquivos. Para restaurar, cole um backup aqui (substitui os dados atuais).</small><textarea id="bk"></textarea><small id="err"></small><button class="p" id="cp">Copiar</button> <button id="im">Importar</button> <button onclick="dlg.close()">Fechar</button>`;
