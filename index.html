@@ -7,14 +7,14 @@
 <meta name="apple-mobile-web-app-title" content="tine.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff7fa;--c:#fff;--t:#24141b;--m:#8d7780;--l:#f2e3e9;--g:linear-gradient(100deg,#f5006e,#ff5c86);box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#140d11;--c:#21161c;--t:#f8ecf1;--m:#a8919b;--l:#382631;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#140d11;--c:#21161c;--t:#f8ecf1;--m:#a8919b;--l:#382631;color-scheme:dark}
-*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--t);font:15px Outfit,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--t);font:15px "Plus Jakarta Sans",system-ui,sans-serif}
 main{max-width:640px;margin:auto;padding:16px 16px 100px}
-h1{font-size:34px;font-weight:900;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:34px;font-weight:800;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:16px;margin:22px 0 8px}small{color:var(--m);display:block}
 header,.r{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .card{background:var(--c);border-radius:20px;padding:14px 16px;margin-top:10px;animation:u .3s ease}
@@ -36,7 +36,7 @@ textarea{width:100%;height:90px;margin:8px 0}svg{width:100%}svg text{fill:var(--
 :root{--bg:#fff;--c:#f4f2f3;--l:#ece8ea}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--c:#1a1a1c;--l:#242427;--t:#f5f5f7;--m:#98989f}}
 :root[data-theme=dark]{--bg:#000;--c:#1a1a1c;--l:#242427;--t:#f5f5f7;--m:#98989f}
-html{background:var(--bg)}body{font:16px/1.35 -apple-system,BlinkMacSystemFont,Outfit,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html{background:var(--bg)}body{font:15px/1.5 "Plus Jakarta Sans",-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}button:active{transform:scale(.95)}
 main{padding:12px 20px 130px}h1{font-size:28px}h2{font-size:18px;margin:28px 0 8px;letter-spacing:-.2px}small{font-size:13px}header button,h2+button,.r>button{border:0;background:var(--c);border-radius:99px;padding:7px 14px;font-size:14px}
 .card{border-radius:18px;padding:16px}b{font-weight:600}
@@ -49,10 +49,16 @@ nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max
 nav button{display:grid;place-items:center;height:50px;border-radius:99px;background:none;color:var(--m)}nav .on{background:#f5006e22;color:#f5006e}
 dialog{width:100%;max-width:520px;margin:auto auto 0;border-radius:28px 28px 0 0;max-height:88vh;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px))}dialog[open]{animation:s .25s ease}@keyframes s{from{transform:translateY(40px);opacity:0}}
 input,select{height:48px;background:var(--bg)}.p{border-radius:99px;padding:12px 20px}
+.top{text-align:center;padding:44px 0 28px}.top .big{font-size:42px;font-weight:800;letter-spacing:-1.5px;margin:6px 0}.top button{border:0;background:none;color:var(--m);font-size:13px}
+.strip{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:4px 20px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.acc{flex:0 0 70%;max-width:260px;scroll-snap-align:center;border-radius:22px;padding:18px;color:#fff;cursor:pointer;text-shadow:0 1px 3px #0006}.acc small{color:#fff}.acc b{display:block;font-size:22px;margin-top:18px}
+.acts{justify-content:space-around;gap:8px;padding:30px 20px}.acts i{width:58px;height:58px}
+.sec{border-bottom-width:1px;padding:30px 20px}main h2{margin-top:36px}.sec h2{margin:0 0 12px}
+input[type=color]{padding:6px}
 </style></head><body><main id="app"></main><nav id="nav"></nav><dialog id="dlg"></dialog>
 <script>
 const KEY='tine-v1',$=s=>document.querySelector(s);
-const blank=()=>({acc:[{id:'a1',n:'Conta principal',ini:0}],card:[],tx:[],tr:[],inv:[],goal:[],bud:{},theme:'',cdi:13.65,pct:100,aporte:500,meses:12});
+const blank=()=>({acc:[{id:'a1',n:'Conta principal',ini:0}],card:[],tx:[],tr:[],inv:[],goal:[],bud:{},theme:'',cats:['Moradia','Alimentação','Transporte','Saúde','Lazer','Educação','Compras','Assinaturas','Salário','Outros'],cdi:13.65,pct:100,aporte:500,meses:12});
 let S=blank(),lock=false,tab=0;
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){lock=true}
 const save=()=>{if(lock)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){lock=true}};
@@ -95,8 +101,8 @@ function insights(d){
  return box(g.map(([c,v])=>row(c,Math.round(v/d.out*100)+'% das despesas',R(v))+bar(v/d.out*100)))+box(tips.filter(Boolean).map(t=>`<div class="row">${esc(t)}</div>`))}
 function investView(){
  const now=invested(today),l=future(now,S.aporte,S.meses),max=Math.max(1,...l),inp=(k,t)=>`<label>${t}<input type="number" inputmode="decimal" step="0.01" value="${S[k]}" onchange="set('${k}',this.value)"></label>`;
- return head('Investimentos',"form('inv')")+`<div class="card hero"><small>Investido (estimativa bruta)</small><b>${R(now)}</b><small>Patrimônio total: ${R(total(today)+now)}</small></div>`
- +box(S.inv.map(i=>row(i.n,`${i.kind} · ${br(i.d)} · ${i.pct??100}% do CDI`,R(i.v),`form('inv','${i.id}')`)),'Toque em + Novo para mover dinheiro da conta para a carteira.')
+ return head('Investimentos',"openForm('inv')")+`<div class="card hero"><small>Investido (estimativa bruta)</small><b>${R(now)}</b><small>Patrimônio total: ${R(total(today)+now)}</small></div>`
+ +box(S.inv.map(i=>row(i.n,`${i.kind} · ${br(i.d)} · ${i.pct??100}% do CDI`,R(i.v),`openForm('inv','${i.id}')`)),'Toque em + Novo para mover dinheiro da conta para a carteira.')
  +head('Projeção')+`<div class="card">${inp('cdi','CDI anual (%)')}${inp('pct','Rentabilidade (% do CDI)')}${inp('aporte','Aporte mensal (R$)')}<label>Prazo<select onchange="set('meses',this.value)">${[12,24,60,120].map(n=>`<option value="${n}" ${n===S.meses?'selected':''}>${n} meses</option>`).join('')}</select></label></div>
  <div class="card"><small>Em ${S.meses} meses</small><b>${R(l.at(-1))}</b><svg viewBox="0 0 300 100"><polyline fill="none" stroke="#f5006e" stroke-width="3" points="${l.map((v,i)=>i*300/(l.length-1)+','+(97-v/max*94)).join(' ')}"/></svg><small>Sem IR, taxas ou inflação, com CDI constante.</small></div>`
  +box(l.map((v,i)=>row(add(today.slice(0,7),i+1).split('-').reverse().join('/'),'Saldo projetado',R(v))))}
@@ -117,35 +123,37 @@ const box=(a,empty='Nada por aqui ainda.')=>`<div class="card">${a.join('')||`<s
 const head=(t,f)=>`<div class="r"><h2>${t}</h2>${f?`<button onclick="${f}">+ Novo</button>`:''}</div>`;
 const bar=p=>`<div class="bar"><i style="width:${Math.min(100,Math.max(0,p||0))}%"></i></div>`;
 const br=d=>d.slice(8)+'/'+d.slice(5,7);
-const txRow=o=>row(o.desc+o.lab,`${br(o.date)} · ${o.cat} · ${o.cls||'Sem classe'} · ${o.card?by('card',o.card)?.n:by('acc',o.acc)?.n}`,`${o.type==='in'?'+':'−'} ${R(o.v)}`,`form('tx','${o.id}')`);
+const txRow=o=>row(o.desc+o.lab,`${br(o.date)} · ${o.cat} · ${o.cls||'Sem classe'} · ${o.card?by('card',o.card)?.n:by('acc',o.acc)?.n}`,`${o.type==='in'?'+':'−'} ${R(o.v)}`,`openForm('tx','${o.id}')`);
 
 const ic=d=>`<svg class="ic" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const ICO={home:'M3 11l9-7 9 7v9h-6v-6H9v6H3z',list:'M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4',card:'M3 6h18v12H3zM3 10h18M7 15h4',up:'M3 17l6-6 4 4 8-8M15 7h6v6',cal:'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4',more:'M4 7h16M4 12h16M4 17h16',out:'M12 19V5M6 11l6-6 6 6',in:'M12 5v14M6 13l6 6 6-6',swap:'M4 8h15l-4-4M20 16H5l4 4',save:'M12 4v11M7 10l5 5 5-5M5 20h14'};
 function used(c){let u=0;const seen={};for(let m=first(),end=add(M>today?M:today.slice(0,7),120);m<=end;m=add(m,1))occ(m).forEach(o=>{if(o.card!==c.id||o.date<=today||(o.rec==='month'&&seen[o.id]))return;seen[o.id]=1;u+=o.type==='in'?-o.v:o.v});return u}
+const accCard=a=>`<div class="acc" style="background:${esc(a.cor||'#f5006e')}" onclick="openForm('acc','${a.id}')"><small>${esc(a.n)}</small><b class="val">${R(bal(a.id,today))}</b></div>`;
 function home(){const d=month(M),go=n=>`onclick="tab=${n};render();scrollTo(0,0)"`,act=(i,t,f)=>`<button onclick="${f}"><i>${ic(ICO[i])}</i>${t}</button>`;
-return`<div class="sec" ${go(2)}><div class="r"><h2>Conta</h2><button onclick="event.stopPropagation();S.hide=!S.hide;save();render()">${S.hide?'Mostrar':'Ocultar'}</button></div><b class="big val">${R(total(today))}</b><small>Previsto no fim do mês: <span class="val">${R(total(day(M,31)))}</span></small></div>
-<div class="acts">${act('out','Despesa',"form('tx')")}${act('in','Receita',"form('tx',null,{type:'in',cat:'Salário'})")}${act('swap','Transferir',"form('tr')")}${act('up','Investir',"form('inv')")}${act('card','Novo cartão',"form('card')")}${act('save','Backup','backup()')}</div>
+return`<div class="top"><small>Saldo total</small><b class="big val">${R(total(today))}</b><small>Previsto no fim do mês: <span class="val">${R(total(day(M,31)))}</span></small><button onclick="S.hide=!S.hide;save();render()">${S.hide?'Mostrar valores':'Ocultar valores'}</button></div>
+<div class="strip">${S.acc.map(accCard).join('')}</div>
+<div class="acts">${act('out','Despesa',"openForm('tx')")}${act('in','Receita',"openForm('tx',null,{type:'in',cat:'Salário'})")}${act('swap','Transferir',"openForm('tr')")}${act('up','Investir',"openForm('inv')")}</div>
 <div class="sec" ${go(2)}><h2>Cartão de crédito</h2>${S.card.map(c=>`<small>${esc(c.n)} · fatura do mês</small><b class="big val">${R(sum(d.o.filter(o=>o.card===c.id),o=>o.type==='in'?-o.v:o.v))}</b><small>Limite disponível de <span class="val">${R(c.lim-used(c))}</span></small>`).join('')||'<small>Nenhum cartão cadastrado.</small>'}</div>
 <div class="sec" ${go(3)}><h2>Investimentos</h2><b class="big val">${R(invested(today))}</b><small>Toque para ver projeções</small></div>
 <h2>Resumo do mês</h2><div class="two"><div class="card"><small>Receitas</small><b class="val">${R(d.in)}</b></div><div class="card"><small>Despesas</small><b class="val">${R(d.out)}</b></div></div>
 <h2>Insights</h2><div class="val">${insights(d)}</div><h2>Fluxo do mês</h2><div class="card val">${sankey(d)}</div>`}
 const views=[home,
-()=>head('Movimentações',"form('tx')")+box(month(M).o.sort((a,b)=>b.date.localeCompare(a.date)).map(txRow)),
-()=>head('Contas',"form('acc')")+box(S.acc.map(a=>row(a.n,'Toque para editar',R(bal(a.id,today)),`form('acc','${a.id}')`)))
- +head('Transferências',"form('tr')")+box(S.tr.filter(t=>t.d.startsWith(M)).map(t=>row(`${by('acc',t.from)?.n} → ${by('acc',t.to)?.n}`,br(t.d),R(t.v),`form('tr','${t.id}')`)))
- +head('Cartões',"form('card')")+box(S.card.map(c=>{const u=used(c);const inv=sum(month(M).o.filter(o=>o.card===c.id),o=>o.type==='in'?-o.v:o.v);return row(c.n,`Fecha dia ${c.close} · vence dia ${c.due} · disponível ${R(c.lim-u)}`,R(inv),`form('card','${c.id}')`)+bar(u/c.lim*100)}),'Cadastre um cartão para lançar compras nele.'),
+()=>head('Movimentações',"openForm('tx')")+box([...month(M).o.map(o=>[o.date,txRow(o)]),...S.tr.filter(t=>t.d.startsWith(M)).map(t=>[t.d,row(`${by('acc',t.from)?.n} → ${by('acc',t.to)?.n}`,br(t.d)+' · Transferência',R(t.v),`openForm('tr','${t.id}')`)])].sort((a,b)=>b[0].localeCompare(a[0])).map(x=>x[1])),
+()=>head('Contas',"openForm('acc')")+`<small>${S.acc.length} de 10 contas · toque para editar</small><div class="strip">${S.acc.map(accCard).join('')}</div>`
+ +head('Transferências',"openForm('tr')")+box(S.tr.filter(t=>t.d.startsWith(M)).map(t=>row(`${by('acc',t.from)?.n} → ${by('acc',t.to)?.n}`,br(t.d),R(t.v),`openForm('tr','${t.id}')`)))
+ +head('Cartões',"openForm('card')")+box(S.card.map(c=>{const u=used(c);const inv=sum(month(M).o.filter(o=>o.card===c.id),o=>o.type==='in'?-o.v:o.v);return row(c.n,`Fecha dia ${c.close} · vence dia ${c.due} · disponível ${R(c.lim-u)}`,R(inv),`openForm('card','${c.id}')`)+bar(u/c.lim*100)}),'Cadastre um cartão para lançar compras nele.'),
 investView,
 ()=>{const d=month(M),g=Object.fromEntries(group(d.e)),dias={};d.o.forEach(o=>dias[+o.date.slice(8)]=1);
  const n=+day(M,31).slice(8),off=new Date(M+'-01T12:00').getDay(),subs=S.tx.filter(t=>t.sub&&t.rec==='month');
- return head('Orçamento',"form('bud')")+box(Object.entries(S.bud).map(([c,v])=>row(c,`${R(g[c]||0)} de ${R(v)}${g[c]>v?' · estourou':''}`,Math.round((g[c]||0)/v*100)+'%')+bar((g[c]||0)/v*100)))
+ return head('Orçamento',"openForm('bud')")+box(Object.entries(S.bud).map(([c,v])=>row(c,`${R(g[c]||0)} de ${R(v)}${g[c]>v?' · estourou':''}`,Math.round((g[c]||0)/v*100)+'%')+bar((g[c]||0)/v*100)))
  +head('Calendário')+`<div class="card cal">${[...'DSTQQSS'].map(x=>`<small>${x}</small>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:n},(_,i)=>`<span class="${dias[i+1]?'h':''}">${i+1}</span>`).join('')}</div>`
  +head('Previstos')+box(d.o.filter(o=>o.date>today).sort((a,b)=>a.date.localeCompare(b.date)).map(txRow))
- +head('Assinaturas',"form('tx',null,{sub:true,rec:'month'})")+`<small>Total mensal: ${R(sum(subs))}</small>`+box(subs.map(t=>row(t.desc,'Dia '+ +t.d.slice(8),R(t.v),`form('tx','${t.id}')`)))},
+ +head('Assinaturas',"openForm('tx',null,{sub:true,rec:'month'})")+`<small>Total mensal: ${R(sum(subs))}</small>`+box(subs.map(t=>row(t.desc,'Dia '+ +t.d.slice(8),R(t.v),`openForm('tx','${t.id}')`)))},
 ()=>{const ms=[-5,-4,-3,-2,-1,0].map(k=>add(M,k)),data=ms.map(month),max=Math.max(1,...data.flatMap(d=>[d.in,d.out])),g=group(data[5].e),prev=Object.fromEntries(group(data[4].e));
- return head('Metas e cofrinhos',"form('goal')")+box(S.goal.map(x=>row(x.n,`${R(x.v)} de ${R(x.alvo)}`,Math.round(x.v/x.alvo*100)+'%',`form('goal','${x.id}')`)+bar(x.v/x.alvo*100)))
+ return head('Metas e cofrinhos',"openForm('goal')")+box(S.goal.map(x=>row(x.n,`${R(x.v)} de ${R(x.alvo)}`,Math.round(x.v/x.alvo*100)+'%',`openForm('goal','${x.id}')`)+bar(x.v/x.alvo*100)))
  +head('Comparação entre meses')+box(data.map((d,i)=>`<div class="row"><small>${ms[i].slice(5)}/${ms[i].slice(0,4)} · +${R(d.in)} · −${R(d.out)}</small>${bar(d.in/max*100)}<div style="filter:grayscale(1)">${bar(d.out/max*100)}</div></div>`))
  +'<small>Rosa: receitas. Cinza: despesas.</small>'+head('Gastos por categoria')+box(g.map(([c,v])=>row(c,`Mês anterior: ${R(prev[c]||0)}`,R(v))+bar(v/data[5].out*100)))
- +head('Ajustes e backup')+`<div class="card"><button onclick="theme()">Alternar tema</button> <button onclick="backup()">Exportar / importar</button></div>`}];
+ +head('Categorias',"openForm('cat')")+box(S.cats.map((c,i)=>`<div class="row r"><span>${esc(c)}</span><button onclick="S.cats.splice(${i},1);save();render()">Remover</button></div>`))+head('Ajustes e backup')+`<div class="card"><button onclick="theme()">Alternar tema</button> <button onclick="backup()">Exportar / importar</button></div>`}];
 
 function render(){
  document.documentElement.dataset.theme=S.theme;document.body.className=S.hide?'hide':'';
@@ -154,24 +162,28 @@ function render(){
 
 const accs=()=>S.acc.map(a=>[a.id,a.n]);
 const F={
-tx:()=>[['type','Tipo',[['out','Despesa'],['in','Receita']]],['desc','Descrição'],['v','Valor (total, se parcelado)','number'],['d','Data','date'],['cls','Divisão',CLS.map(x=>[x,x])],['cat','Categoria',['Moradia','Alimentação','Transporte','Saúde','Lazer','Educação','Compras','Assinaturas','Salário','Outros'].map(x=>[x,x])],['acc','Conta',accs()],['card','Cartão',[['','Não usar cartão'],...S.card.map(c=>[c.id,c.n])]],['rec','Repetição',[['one','Avulsa'],['month','Todo mês'],['parc','Parcelada']]],['n','Nº de parcelas','number'],['sub','É assinatura?',[['','Não'],['1','Sim (use "Todo mês")']]]],
-acc:()=>[['n','Nome'],['ini','Saldo inicial','number']],
+tx:()=>[['type','Tipo',[['out','Despesa'],['in','Receita'],['tr','Transferência entre contas']]],['desc','Descrição'],['v','Valor (total, se parcelado)','number'],['d','Data','date'],['cls','Divisão',CLS.map(x=>[x,x])],['cat','Categoria',S.cats.map(x=>[x,x])],['newcat','Ou crie uma categoria nova'],['acc','Conta',accs()],['card','Cartão',[['','Não usar cartão'],...S.card.map(c=>[c.id,c.n])]],['rec','Repetição',[['one','Avulsa'],['month','Todo mês'],['parc','Parcelada']]],['n','Nº de parcelas','number'],['sub','É assinatura?',[['','Não'],['1','Sim (use "Todo mês")']]]],
+acc:()=>[['n','Nome'],['ini','Saldo inicial','number'],['cor','Cor do cartão da conta','color']],
+cat:()=>[['n','Nome da categoria']],
 tr:()=>[['from','De',accs()],['to','Para',accs()],['v','Valor','number'],['d','Data','date']],
 card:()=>[['n','Nome'],['lim','Limite','number'],['close','Dia do fechamento','number'],['due','Dia do vencimento','number'],['acc','Conta que paga a fatura',accs()]],
 inv:()=>[['n','Investimento'],['kind','Tipo',['Aporte','Resgate'].map(x=>[x,x])],['v','Valor','number'],['pct','% do CDI','number'],['d','Data','date'],['acc','Conta',accs()]],
 goal:()=>[['n','Meta'],['alvo','Objetivo','number'],['v','Já guardado','number']],
 bud:()=>[['cat','Categoria',F.tx().find(f=>f[0]==='cat')[2]],['v','Limite mensal (0 remove)','number']]};
 
-function form(l,id,pre={}){
- const o=id?by(l,id):{d:today,pct:100,n:l==='tx'?2:'',...pre},d=$('#dlg');
- d.innerHTML=`<form>${F[l]().map(([k,lab,t])=>{const v=k==='sub'?(o.sub?'1':''):o[k]??'';return`<label>${lab}${Array.isArray(t)?`<select name="${k}">${t.map(([a,b])=>`<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`).join('')}</select>`:`<input name="${k}" type="${t||'text'}" ${t==='number'?'step="0.01" inputmode="decimal"':''} value="${esc(v)}" ${k==='n'&&l==='tx'?'min="1"':'required'}>`}</label>`}).join('')}<small id="err"></small><div class="r" style="margin-top:14px">${id?'<button type="button" id="del">Excluir</button>':'<span></span>'}<span><button type="button" onclick="dlg.close()">Cancelar</button> <button class="p">Salvar</button></span></div></form>`;
+function openForm(l,id,pre={}){
+ const o=id?by(l,id):{d:today,pct:100,cor:'#f5006e',n:l==='tx'?2:'',...pre},d=$('#dlg');
+ d.innerHTML=`<form>${F[l]().map(([k,lab,t])=>{const v=k==='sub'?(o.sub?'1':''):o[k]??'';return`<label>${lab}${Array.isArray(t)?`<select name="${k}">${t.map(([a,b])=>`<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`).join('')}</select>`:`<input name="${k}" type="${t||'text'}" ${t==='number'?'step="0.01" inputmode="decimal"':''} value="${esc(v)}" ${k==='n'&&l==='tx'?'min="1"':k==='newcat'?'':'required'}>`}</label>`}).join('')}<small id="err"></small><div class="r" style="margin-top:14px">${id?'<button type="button" id="del">Excluir</button>':'<span></span>'}<span><button type="button" onclick="dlg.close()">Cancelar</button> <button class="p">Salvar</button></span></div></form>`;
+ if(l==='tx'&&!id)d.querySelector('[name=type]').onchange=e=>{if(e.target.value==='tr'){d.close();openForm('tr')}};
  d.querySelector('form').onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target)),err=m=>$('#err').textContent=m;
   ['v','ini','lim','close','due','alvo','pct'].forEach(k=>{if(k in x)x[k]=+x[k]});
+  if(l==='acc'&&!id&&S.acc.length>=10)return err('Limite de 10 contas atingido.');
   if(l==='tr'&&x.from===x.to)return err('Escolha contas diferentes.');
   if(x.v<0||(l==='tx'&&!x.v))return err('Informe um valor positivo.');
   if(l==='card'&&!(x.lim>0&&x.close>=1&&x.close<=31&&x.due>=1&&x.due<=31))return err('Confira limite e dias (1 a 31).');
   if(l==='goal'&&!(x.alvo>0))return err('O objetivo deve ser maior que zero.');
-  if(l==='tx')x.sub=!!x.sub;
+  if(l==='tx'){x.sub=!!x.sub;const c=(x.newcat||'').trim();delete x.newcat;if(c){x.cat=c;if(!S.cats.includes(c))S.cats.push(c)}}
+  if(l==='cat'){const c=x.n.trim();if(c&&!S.cats.includes(c))S.cats.push(c)}else
   if(l==='bud'){x.v?S.bud[x.cat]=x.v:delete S.bud[x.cat]}
   else if(id)Object.assign(o,x);else S[l].push({id:l+Date.now(),...x});
   save();d.close();render()};
